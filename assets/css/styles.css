@@ -533,6 +533,8 @@ h1 {
   display: block;
 }
 
+.product-path--proof ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 .product-path--proof li > strong {
   display: block;
   color: var(--text);
@@ -876,7 +878,7 @@ section:not(.hero) {
   transition: background-color 220ms ease-out, border-color 220ms ease-out, transform 320ms var(--ease);
 }
 
-.work-index a span {
+.work-index a span:first-child {
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.65rem;
@@ -1163,19 +1165,41 @@ section:not(.hero) {
   gap: clamp(1.5rem, 4vw, 4rem);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.project-chapter--earlier .compact-project-grid {
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+.project-chapter--earlier .compact-project-grid + .compact-project-grid { margin-top: clamp(1.25rem, 3vw, 2rem); }
+
+.earlier-name {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.contact-copy .contact-rights {
+  margin-top: 0.75rem;
+  color: var(--quiet);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
 .compact-project-grid h3 {
   font-size: clamp(2.1rem, 4.5vw, 4rem);
-}
-
-.taskflow-image {
-  margin-top: clamp(1.5rem, 4vw, 2.5rem);
-  aspect-ratio: 16 / 9;
-}
-
-.taskflow-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .compact-detail {
@@ -2178,6 +2202,9 @@ html.is-theme-changing *::after {
     grid-column: 1 / -1;
     border-bottom: 0;
   }
+
+  .product-path--proof li { border-bottom: 0; }
+  .product-path--proof li:last-child { grid-column: auto; border-left: 1px solid var(--line); }
 
   section:not(.hero) { scroll-margin-top: 4rem; }
   .section-head { grid-template-columns: 1fr; }
